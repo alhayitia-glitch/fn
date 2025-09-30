@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تحليل النسب المالية</title>
+  <style>
+    body {margin:0; font-family:'Tahoma', sans-serif; background:#F5F9FF; color:#333;}
+
+    /* الشريط العلوي */
+    header {
+      background:#0B3D91; 
+      color:#fff; 
+      padding:15px; 
+      text-align:center; 
+      position: relative;
+    }
+    header h1 {
+      margin:0;
+      font-size:24px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .logo {
+      display: inline-block;
+      margin-left: 10px;
+      vertical-align: middle;
+      font-size: 28px;
+      color: #FFD700;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      color:#FFD700; 
+      margin:0 15px; 
+      text-decoration:none; 
+      font-weight:bold;
+    }
+    nav a:hover {color:#fff;}
+
+    /* الرئيسية */
+    .container {
+      max-width:700px; 
+      margin:30px auto; 
+      padding:20px; 
+      background:#fff; 
+      border-radius:10px; 
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {color:#0B3D91; text-align:center;}
+    label {display:block; margin:10px 0 5px; font-weight:bold;}
+    input {
+      width:100%; 
+      padding:10px; 
+      border:1px solid #ccc; 
+      border-radius:5px;
+    }
+    button {
+      margin-top:20px; 
+      width:100%; 
+      padding:12px; 
+      background:#0B3D91; 
+      color:#FFD700; 
+      border:none; 
+      border-radius:5px; 
+      font-size:16px; 
+      cursor:pointer;
+    }
+    button:hover {background:#062b63; color:#fff;}
+    .result {
+      margin-top:20px; 
+      padding:15px; 
+      background:#E6F2FF; 
+      border-radius:8px; 
+      display:none;
+    }
+
+    /* الفيديو الترويجي */
+    .promo-video {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 220px;
+      background: #fff;
+      border: 2px solid #0B3D91;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      font-size: 14px;
+      z-index: 1000;
+    }
+    .promo-video video {
+      width: 100%;
+      border-bottom: 2px solid #0B3D91;
+      border-radius: 10px 10px 0 0;
+    }
+    .promo-video p {
+      margin: 5px 0;
+      font-weight: bold;
+      color: #0B3D91;
+    }
+
+    /* الشريط السفلي */
+    footer {
+      background:#0B3D91; 
+      color:#fff; 
+      text-align:center; 
+      padding:15px; 
+      margin-top:30px;
+    }
+    footer p {margin:5px 0;}
+  </style>
+
+  <script>
+    function analyzeRatios(event) {
+      event.preventDefault();
+      let assets = parseFloat(document.getElementById("assets").value);
+      let liabilities = parseFloat(document.getElementById("liabilities").value);
+      let revenue = parseFloat(document.getElementById("revenue").value);
+      let profit = parseFloat(document.getElementById("profit").value);
+
+      if(isNaN(assets) || isNaN(liabilities) || isNaN(revenue) || isNaN(profit)){
+        alert("⚠️ يرجى إدخال جميع القيم بشكل صحيح");
+        return;
+      }
+
+      let debtRatio = (liabilities / assets * 100).toFixed(2);
+      let profitMargin = (profit / revenue * 100).toFixed(2);
+      let ROA = (profit / assets * 100).toFixed(2);
+
+      let resultBox = document.getElementById("results");
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <h3>📊 نتائج التحليل:</h3>
+        <p>نسبة المديونية: <strong>${debtRatio}%</strong></p>
+        <p>هامش الربح: <strong>${profitMargin}%</strong></p>
+        <p>العائد على الأصول (ROA): <strong>${ROA}%</strong></p>
+      `;
+    }
+  </script>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <span class="logo">📈</span>
+    <h1>تحليل النسب المالية</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="#">الخدمات</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <!-- الرئيسية -->
+  <main class="container">
+    <h2>أدخل بياناتك للتحليل المالي</h2>
+    <form onsubmit="analyzeRatios(event)">
+      <label>إجمالي الأصول</label>
+      <input id="assets" type="number" placeholder="مثال: 500000" required>
+
+      <label>إجمالي الخصوم</label>
+      <input id="liabilities" type="number" placeholder="مثال: 200000" required>
+
+      <label>إجمالي الإيرادات</label>
+      <input id="revenue" type="number" placeholder="مثال: 150000" required>
+
+      <label>صافي الربح</label>
+      <input id="profit" type="number" placeholder="مثال: 50000" required>
+
+      <button type="submit">تحليل النسب</button>
+    </form>
+
+    <div id="results" class="result"></div>
+  </main>
+
+  <!-- الفيديو الترويجي -->
+  <div class="promo-video">
+    <video controls>
+      <source src="C:/Users/HP/fn/دبلومة المالية لغير الماليين - المدرب محمد زكي - EYouth Learning Promo.mp4" type="video/mp4">
+      متصفحك لا يدعم عرض الفيديو.
+    </video>
+    <p>🎬 فيديو ترويجي</p>
+  </div>
+
+  <!-- الشريط السفلي -->
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة</p>
+    <p>موقع متخصص في التحليل المالي</p>
+  </footer>
+
+</body>
+</html>
